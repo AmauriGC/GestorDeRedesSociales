@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Paleta principal ── */
+  --color-bg:             #F7F4EF;
+  --color-surface:        #FFFFFF;
+  --color-primary:        #8B7EC8;
+  --color-primary-light:  #C4B8E6;
+  --color-primary-muted:  #EDE8F7;
+  --color-primary-dark:   #6B56B0;
+  --color-sidebar:        #F0EBF8;
+
+  /* ── Texto ── */
+  --color-text-base:      #2D2635;
+  --color-text-muted:     #7B7490;
+  --color-text-subtle:    #A89EB8;
+
+  /* ── Bordes ── */
+  --color-border:         #E0D9F0;
+  --color-border-strong:  #C4B8E6;
+
+  /* ── Estados ── */
+  --color-success:        #6FAE98;
+  --color-success-bg:     #EBF5F1;
+  --color-danger:         #BE7575;
+  --color-danger-bg:      #F5EBEB;
+  --color-warning:        #C4A456;
+  --color-warning-bg:     #F5F0E3;
+  --color-info:           #6B9EC8;
+  --color-info-bg:        #EBF1F5;
+
+  /* ── Tipografías ── */
+  --font-serif: var(--font-playfair, "Playfair Display"), Georgia, serif;
+  --font-sans:  var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  --font-mono:  var(--font-ibm-mono, "IBM Plex Mono"), monospace;
+
+  /* ── Sombras ── */
+  --shadow-card: 0 1px 4px rgba(139, 126, 200, 0.10);
+  --shadow-md:   0 4px 16px rgba(139, 126, 200, 0.15);
+}
+
+/* ── Reset base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-base);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-serif);
+  color: var(--color-text-base);
+}
+
+/* ── Scrollbar retro sutil ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* ── Selección de texto ── */
+::selection {
+  background: var(--color-primary-muted);
+  color: var(--color-primary-dark);
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "nombre": "Historial de Score Digital de la Marca",
+    "method": "GET",
+    "path": "/brands/:brandId/score",
+    "notas": "Ordenado period DESC. [0] es el período más reciente (ScoreGauge lo usa). Array vacío si aún no se ha calculado. Compartido: /brands/[id]/score y /brands/[id]/metrics.",
+    "queryParams": "?limit=12 (opcional — últimos N períodos)",
+    "request": null,
+    "response": [
+      {
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "period": "2025-04",
+        "consistency": 78,
+        "engagement": 72,
+        "frequency": 85,
+        "total": 77.6,
+        "calculatedAt": "2025-05-01T00:00:00Z"
+      },
+      {
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "period": "2025-03",
+        "consistency": 65,
+        "engagement": 68,
+        "frequency": 72,
+        "total": 68.6,
+        "calculatedAt": "2025-04-01T00:00:00Z"
+      },
+      {
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "period": "2025-02",
+        "consistency": 60,
+        "engagement": 55,
+        "frequency": 64,
+        "total": 59.2,
+        "calculatedAt": "2025-03-01T00:00:00Z"
+      }
+    ]
+  }
+]

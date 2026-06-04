@@ -1,0 +1,61 @@
+[
+  {
+    "nombre": "Log de Auditoría",
+    "method": "GET",
+    "path": "/admin/audit-log",
+    "notas": "Inmutable — solo lectura. Sin POST/PUT/DELETE. El AuditInterceptor global de NestJS escribe aquí automáticamente. PK es BIGINT AUTO_INCREMENT, no UUID. Paginado para no traer miles de registros.",
+    "queryParams": "?page=1&limit=50&table=posts|brands|campaigns|users&action=INSERT|UPDATE|DELETE",
+    "request": null,
+    "response": {
+      "data": [
+        {
+          "id": 8,
+          "table": "digital_scores",
+          "action": "INSERT",
+          "recordId": "550e8400-e29b-41d4-a716-446655440601",
+          "actorId": "system",
+          "actorName": "Sistema (cron)",
+          "before": null,
+          "after": { "total": 77.6, "period": "2025-04" },
+          "createdAt": "2025-05-01T00:00:00Z"
+        },
+        {
+          "id": 7,
+          "table": "posts",
+          "action": "UPDATE",
+          "recordId": "550e8400-e29b-41d4-a716-446655440404",
+          "actorId": "550e8400-e29b-41d4-a716-446655440006",
+          "actorName": "Nova Tech",
+          "before": { "status": "review" },
+          "after": { "status": "rejected" },
+          "createdAt": "2025-04-12T09:00:00Z"
+        },
+        {
+          "id": 6,
+          "table": "users",
+          "action": "INSERT",
+          "recordId": "550e8400-e29b-41d4-a716-446655440004",
+          "actorId": "550e8400-e29b-41d4-a716-446655440001",
+          "actorName": "Administrador Sistema",
+          "before": null,
+          "after": { "name": "Valentina Cruz", "role": "designer" },
+          "createdAt": "2025-02-01T10:00:00Z"
+        },
+        {
+          "id": 5,
+          "table": "campaigns",
+          "action": "INSERT",
+          "recordId": "550e8400-e29b-41d4-a716-446655440301",
+          "actorId": "550e8400-e29b-41d4-a716-446655440002",
+          "actorName": "Sofía Ramírez",
+          "before": null,
+          "after": { "name": "Lanzamiento App v2.0" },
+          "createdAt": "2025-03-28T11:00:00Z"
+        }
+      ],
+      "total": 8,
+      "page": 1,
+      "limit": 50
+    }
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "nombre": "Listar Categorías",
+    "method": "GET",
+    "path": "/catalogs/categories",
+    "notas": "Compartido: BrandForm, PostForm, /admin/catalogs, vista de equipo de campaña.",
+    "request": null,
+    "response": [
+      { "id": "cat-1",  "name": "Medicina" },
+      { "id": "cat-2",  "name": "Veterinaria" },
+      { "id": "cat-3",  "name": "Moda y belleza" },
+      { "id": "cat-4",  "name": "Tecnología" },
+      { "id": "cat-5",  "name": "Gastronomía" },
+      { "id": "cat-6",  "name": "Fitness" },
+      { "id": "cat-7",  "name": "Educación" },
+      { "id": "cat-8",  "name": "Entretenimiento" },
+      { "id": "cat-9",  "name": "Finanzas" },
+      { "id": "cat-10", "name": "Viajes" }
+    ]
+  },
+  {
+    "nombre": "Crear Categoría",
+    "method": "POST",
+    "path": "/catalogs/categories",
+    "validaciones": {
+      "name": "Requerido · no vacío"
+    },
+    "request": { "name": "Deportes y Outdoor" },
+    "response": { "id": "550e8400-e29b-41d4-a716-446655440010", "name": "Deportes y Outdoor" }
+  },
+  {
+    "nombre": "Editar Categoría",
+    "method": "PUT",
+    "path": "/catalogs/categories/:id",
+    "validaciones": {
+      "name": "Requerido · no vacío"
+    },
+    "request": { "name": "Deportes y Fitness" },
+    "response": { "id": "cat-6", "name": "Deportes y Fitness" }
+  },
+  {
+    "nombre": "Listar Especialidades",
+    "method": "GET",
+    "path": "/catalogs/specialties",
+    "notas": "Compartido: /admin/catalogs, vista de equipo de campaña.",
+    "request": null,
+    "response": [
+      { "id": "sp-1", "name": "Creación de videos" },
+      { "id": "sp-2", "name": "Diseño de imágenes" },
+      { "id": "sp-3", "name": "Diseño de posters" },
+      { "id": "sp-4", "name": "Redacción de copy" },
+      { "id": "sp-5", "name": "Animación" },
+      { "id": "sp-6", "name": "Fotografía" },
+      { "id": "sp-7", "name": "Gestión de comunidad" },
+      { "id": "sp-8", "name": "Estrategia de contenido" }
+    ]
+  },
+  {
+    "nombre": "Crear Especialidad",
+    "method": "POST",
+    "path": "/catalogs/specialties",
+    "validaciones": {
+      "name": "Requerido · no vacío"
+    },
+    "request": { "name": "Diseño de infografías" },
+    "response": { "id": "550e8400-e29b-41d4-a716-446655440011", "name": "Diseño de infografías" }
+  },
+  {
+    "nombre": "Editar Especialidad",
+    "method": "PUT",
+    "path": "/catalogs/specialties/:id",
+    "validaciones": {
+      "name": "Requerido · no vacío"
+    },
+    "request": { "name": "Diseño de infografías y mapas" },
+    "response": { "id": "sp-2", "name": "Diseño de infografías y mapas" }
+  },
+  {
+    "nombre": "Listar Redes Sociales",
+    "method": "GET",
+    "path": "/catalogs/social-networks",
+    "notas": "Compartido: BrandForm (selección), PostForm (select con engagementRateBase), /admin/catalogs, /brands/[id]/metrics.",
+    "request": null,
+    "response": [
+      { "id": "sn-1", "name": "Instagram", "code": "instagram", "engagementRateBase": 3.50 },
+      { "id": "sn-2", "name": "TikTok",    "code": "tiktok",    "engagementRateBase": 5.00 },
+      { "id": "sn-3", "name": "LinkedIn",  "code": "linkedin",  "engagementRateBase": 2.50 },
+      { "id": "sn-4", "name": "Facebook",  "code": "facebook",  "engagementRateBase": 1.50 },
+      { "id": "sn-5", "name": "X",         "code": "x",         "engagementRateBase": 2.00 },
+      { "id": "sn-6", "name": "YouTube",   "code": "youtube",   "engagementRateBase": 1.80 }
+    ]
+  },
+  {
+    "nombre": "Crear Red Social",
+    "method": "POST",
+    "path": "/catalogs/social-networks",
+    "validaciones": {
+      "name": "Requerido · no vacío",
+      "code": "Requerido · único · inmutable una vez creado · solo letras minúsculas y guiones",
+      "engagementRateBase": "Requerido · número decimal · mayor a 0"
+    },
+    "request": {
+      "name": "Threads",
+      "code": "threads",
+      "engagementRateBase": 2.80
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440012",
+      "name": "Threads",
+      "code": "threads",
+      "engagementRateBase": 2.80
+    }
+  },
+  {
+    "nombre": "Editar Red Social",
+    "method": "PUT",
+    "path": "/catalogs/social-networks/:id",
+    "notas": "El campo 'code' es inmutable y no se acepta en el body.",
+    "validaciones": {
+      "name": "Opcional · no vacío si se envía",
+      "engagementRateBase": "Opcional · número decimal · mayor a 0 si se envía"
+    },
+    "request": {
+      "name": "Instagram",
+      "engagementRateBase": 3.80
+    },
+    "response": {
+      "id": "sn-1",
+      "name": "Instagram",
+      "code": "instagram",
+      "engagementRateBase": 3.80
+    }
+  }
+]

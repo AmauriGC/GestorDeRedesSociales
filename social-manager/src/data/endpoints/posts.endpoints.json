@@ -1,0 +1,198 @@
+[
+  {
+    "nombre": "Listar Publicaciones de una Campaña",
+    "method": "GET",
+    "path": "/campaigns/:campaignId/posts",
+    "notas": "statusHistory siempre incluido. Filtro por status opcional.",
+    "queryParams": "?status=draft|review|approved|rejected|scheduled|published",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440401",
+        "campaignId": "550e8400-e29b-41d4-a716-446655440301",
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "brandProfileId": "bp-1",
+        "networkCode": "instagram",
+        "content": "Llegó la App v2.0 con todo lo que necesitabas. Interfaz rediseñada, velocidad 3x y modo oscuro. Descárgala ahora en el link de bio.",
+        "mediaUrl": null,
+        "status": "published",
+        "scheduledAt": null,
+        "publishedAt": "2025-04-10T09:00:00Z",
+        "rejectionReason": null,
+        "createdBy": "550e8400-e29b-41d4-a716-446655440004",
+        "createdAt": "2025-04-08T14:00:00Z",
+        "statusHistory": [
+          { "status": "draft",     "actorId": "550e8400-e29b-41d4-a716-446655440004", "actorName": "Valentina Cruz",  "date": "2025-04-08T14:00:00Z", "notes": null },
+          { "status": "review",    "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez",   "date": "2025-04-08T16:30:00Z", "notes": null },
+          { "status": "approved",  "actorId": "550e8400-e29b-41d4-a716-446655440006", "actorName": "Nova Tech",       "date": "2025-04-09T10:00:00Z", "notes": null },
+          { "status": "scheduled", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez",   "date": "2025-04-09T10:30:00Z", "notes": null },
+          { "status": "published", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez",   "date": "2025-04-10T09:00:00Z", "notes": null }
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "Crear Publicación (guarda como borrador)",
+    "method": "POST",
+    "path": "/campaigns/:campaignId/posts",
+    "notas": "El back deduce brandId y brandProfileId desde la campaña + networkCode. Status inicial siempre 'draft'. Primera entrada en post_status_history se inserta automáticamente.",
+    "validaciones": {
+      "content": "Requerido · min 10 chars · max por red: instagram=2200, tiktok=2200, linkedin=3000, facebook=63206, x=280, youtube=5000",
+      "networkCode": "Requerido · debe existir como brand_profile de la marca de la campaña",
+      "mediaUrl": "Opcional · URL válida si se envía"
+    },
+    "request": {
+      "content": "Conoce nuestra nueva línea de productos para esta temporada. Calidad premium al alcance de todos. Visita el link en bio.",
+      "networkCode": "instagram",
+      "mediaUrl": null
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440402",
+      "campaignId": "550e8400-e29b-41d4-a716-446655440301",
+      "brandId": "550e8400-e29b-41d4-a716-446655440101",
+      "brandProfileId": "bp-1",
+      "networkCode": "instagram",
+      "content": "Conoce nuestra nueva línea de productos para esta temporada. Calidad premium al alcance de todos. Visita el link en bio.",
+      "mediaUrl": null,
+      "status": "draft",
+      "scheduledAt": null,
+      "publishedAt": null,
+      "rejectionReason": null,
+      "createdBy": "550e8400-e29b-41d4-a716-446655440002",
+      "createdAt": "2026-06-02T10:00:00Z",
+      "statusHistory": [
+        { "status": "draft", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez", "date": "2026-06-02T10:00:00Z", "notes": null }
+      ]
+    }
+  },
+  {
+    "nombre": "Editar Publicación",
+    "method": "PUT",
+    "path": "/posts/:id",
+    "notas": "Solo permitido si status='draft'. En cualquier otro estado el back devuelve 422 Unprocessable Entity.",
+    "validaciones": {
+      "content": "Opcional · si se envía: min 10 chars · max según networkCode del post",
+      "mediaUrl": "Opcional · URL válida o null"
+    },
+    "request": {
+      "content": "Conoce nuestra nueva línea de productos para esta temporada. Calidad premium al alcance de todos. Visítanos en tienda o en el link de bio.",
+      "mediaUrl": "https://cdn.socialscore.mx/media/novatech-promo-verano.jpg"
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440402",
+      "campaignId": "550e8400-e29b-41d4-a716-446655440301",
+      "brandId": "550e8400-e29b-41d4-a716-446655440101",
+      "brandProfileId": "bp-1",
+      "networkCode": "instagram",
+      "content": "Conoce nuestra nueva línea de productos para esta temporada. Calidad premium al alcance de todos. Visítanos en tienda o en el link de bio.",
+      "mediaUrl": "https://cdn.socialscore.mx/media/novatech-promo-verano.jpg",
+      "status": "draft",
+      "scheduledAt": null,
+      "publishedAt": null,
+      "rejectionReason": null,
+      "createdBy": "550e8400-e29b-41d4-a716-446655440002",
+      "createdAt": "2026-06-02T10:00:00Z",
+      "statusHistory": [
+        { "status": "draft", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez", "date": "2026-06-02T10:00:00Z", "notes": null }
+      ]
+    }
+  },
+  {
+    "nombre": "Eliminar Publicación",
+    "method": "DELETE",
+    "path": "/posts/:id",
+    "notas": "Soft delete.",
+    "request": null,
+    "response": { "message": "Publicación eliminada correctamente" }
+  },
+  {
+    "nombre": "Enviar a Revisión (draft → review)",
+    "method": "POST",
+    "path": "/posts/:id/review",
+    "notas": "Solo el CM puede ejecutarlo. El Cliente recibe notificación.",
+    "request": {},
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440402",
+      "status": "review",
+      "statusHistory": [
+        { "status": "draft",  "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez", "date": "2026-06-02T10:00:00Z", "notes": null },
+        { "status": "review", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez", "date": "2026-06-02T11:00:00Z", "notes": null }
+      ]
+    }
+  },
+  {
+    "nombre": "Aprobar Publicación (review → approved)",
+    "method": "POST",
+    "path": "/posts/:id/approve",
+    "notas": "Solo el Cliente dueño de la marca puede ejecutarlo.",
+    "request": {},
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440402",
+      "status": "approved",
+      "statusHistory": [
+        { "status": "draft",    "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez", "date": "2026-06-02T10:00:00Z", "notes": null },
+        { "status": "review",   "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez", "date": "2026-06-02T11:00:00Z", "notes": null },
+        { "status": "approved", "actorId": "550e8400-e29b-41d4-a716-446655440006", "actorName": "Nova Tech",      "date": "2026-06-02T14:00:00Z", "notes": null }
+      ]
+    }
+  },
+  {
+    "nombre": "Rechazar Publicación (review → rejected)",
+    "method": "POST",
+    "path": "/posts/:id/reject",
+    "notas": "Solo el Cliente. El post queda en 'rejected' y puede volver a editarse. El CM recibe notificación con el motivo.",
+    "validaciones": {
+      "reason": "Requerido · min 10 chars · describe el motivo del rechazo"
+    },
+    "request": {
+      "reason": "El tono del copy no es formal. Ajustar el lenguaje para que refleje el estilo de la marca."
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440402",
+      "status": "rejected",
+      "rejectionReason": "El tono del copy no es formal. Ajustar el lenguaje para que refleje el estilo de la marca.",
+      "statusHistory": [
+        { "status": "draft",    "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez", "date": "2026-06-02T10:00:00Z", "notes": null },
+        { "status": "review",   "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez", "date": "2026-06-02T11:00:00Z", "notes": null },
+        { "status": "rejected", "actorId": "550e8400-e29b-41d4-a716-446655440006", "actorName": "Nova Tech",      "date": "2026-06-02T14:00:00Z", "notes": "El tono del copy no es formal." }
+      ]
+    }
+  },
+  {
+    "nombre": "Programar Publicación (approved → scheduled)",
+    "method": "POST",
+    "path": "/posts/:id/schedule",
+    "notas": "Solo CM (privilege: post:schedule). El cron job publicará automáticamente en scheduledAt.",
+    "validaciones": {
+      "scheduledAt": "Requerido · ISO datetime · debe ser una fecha futura"
+    },
+    "request": {
+      "scheduledAt": "2026-07-01T09:00:00Z"
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440402",
+      "status": "scheduled",
+      "scheduledAt": "2026-07-01T09:00:00Z",
+      "statusHistory": [
+        { "status": "approved",  "actorId": "550e8400-e29b-41d4-a716-446655440006", "actorName": "Nova Tech",      "date": "2026-06-02T14:00:00Z", "notes": null },
+        { "status": "scheduled", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez",  "date": "2026-06-02T14:30:00Z", "notes": null }
+      ]
+    }
+  },
+  {
+    "nombre": "Publicar Manualmente (scheduled → published)",
+    "method": "POST",
+    "path": "/posts/:id/publish",
+    "notas": "Solo CM (privilege: post:publish). También ejecutado automáticamente por el cron job. Si es cron: actorId='system', actorName='Sistema (cron)'.",
+    "request": {},
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440402",
+      "status": "published",
+      "publishedAt": "2026-07-01T09:00:00Z",
+      "statusHistory": [
+        { "status": "scheduled", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez",  "date": "2026-06-02T14:30:00Z", "notes": null },
+        { "status": "published", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez",  "date": "2026-07-01T09:00:00Z", "notes": null }
+      ]
+    }
+  }
+]

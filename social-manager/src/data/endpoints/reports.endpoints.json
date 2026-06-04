@@ -1,0 +1,62 @@
+[
+  {
+    "nombre": "Listar Reportes de la Marca",
+    "method": "GET",
+    "path": "/brands/:brandId/reports",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440501",
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "campaignId": "550e8400-e29b-41d4-a716-446655440301",
+        "type": "pdf",
+        "generatedAt": "2025-05-15T10:00:00Z",
+        "generatedBy": "550e8400-e29b-41d4-a716-446655440006",
+        "generatedByName": "Nova Tech",
+        "url": "/storage/reports/novatech-lanzamiento-app-2025-05.pdf"
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440502",
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "campaignId": null,
+        "type": "csv",
+        "generatedAt": "2025-06-01T08:00:00Z",
+        "generatedBy": "550e8400-e29b-41d4-a716-446655440001",
+        "generatedByName": "Administrador Sistema",
+        "url": "/storage/reports/novatech-global-2025-06.csv"
+      }
+    ]
+  },
+  {
+    "nombre": "Generar Reporte",
+    "method": "POST",
+    "path": "/brands/:brandId/reports",
+    "notas": "campaignId opcional — si se omite el reporte cubre toda la marca. PDF incluye: resumen de campañas, métricas por red, score e historial. CSV incluye: tabla de publicaciones con métricas individuales.",
+    "validaciones": {
+      "type": "Requerido · 'pdf' o 'csv'",
+      "campaignId": "Opcional · si se envía debe existir y pertenecer a la marca"
+    },
+    "request": {
+      "type": "pdf",
+      "campaignId": "550e8400-e29b-41d4-a716-446655440301"
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440503",
+      "brandId": "550e8400-e29b-41d4-a716-446655440101",
+      "campaignId": "550e8400-e29b-41d4-a716-446655440301",
+      "type": "pdf",
+      "generatedAt": "2026-06-02T10:00:00Z",
+      "generatedBy": "550e8400-e29b-41d4-a716-446655440006",
+      "generatedByName": "Nova Tech",
+      "url": "/storage/reports/novatech-lanzamiento-app-2026-06.pdf"
+    }
+  },
+  {
+    "nombre": "Descargar Reporte",
+    "method": "GET",
+    "path": "/reports/:id/download",
+    "notas": "Devuelve el archivo como stream con Content-Disposition: attachment. Alternativa: redirect a URL firmada de S3.",
+    "request": null,
+    "response": "FileStream — Content-Disposition: attachment; filename='novatech-lanzamiento-app-2026-06.pdf'"
+  }
+]

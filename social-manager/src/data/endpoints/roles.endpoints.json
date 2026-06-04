@@ -1,0 +1,83 @@
+[
+  {
+    "nombre": "Listar Roles",
+    "method": "GET",
+    "path": "/roles",
+    "notas": "Compartido: /admin/roles (matriz), /admin/users (chips de conteo por rol).",
+    "request": null,
+    "response": [
+      {
+        "id": "role-1",
+        "name": "Administrador",
+        "code": "admin",
+        "privileges": [
+          "users:manage", "brands:manage", "catalogs:manage",
+          "post:create", "post:schedule", "post:approve", "post:reject", "post:publish",
+          "campaigns:manage", "metrics:view", "score:view", "reports:export"
+        ]
+      },
+      {
+        "id": "role-2",
+        "name": "Community Manager",
+        "code": "community_manager",
+        "privileges": ["post:create", "post:schedule", "post:publish", "campaigns:manage", "metrics:view", "score:view"]
+      },
+      {
+        "id": "role-3",
+        "name": "Diseñador / Editor",
+        "code": "designer",
+        "privileges": ["post:create"]
+      },
+      {
+        "id": "role-4",
+        "name": "Cliente / Marca",
+        "code": "client",
+        "privileges": ["post:approve", "post:reject", "metrics:view", "score:view", "reports:export"]
+      }
+    ]
+  },
+  {
+    "nombre": "Listar Privilegios",
+    "method": "GET",
+    "path": "/privileges",
+    "request": null,
+    "response": [
+      { "code": "users:manage",    "name": "Gestionar usuarios y roles",  "module": "Configuración" },
+      { "code": "brands:manage",   "name": "Configurar marcas y perfiles", "module": "Marcas" },
+      { "code": "catalogs:manage", "name": "Gestionar catálogos",          "module": "Configuración" },
+      { "code": "post:create",     "name": "Crear publicación",            "module": "Publicaciones" },
+      { "code": "post:schedule",   "name": "Programar publicación",        "module": "Calendario" },
+      { "code": "post:approve",    "name": "Aprobar publicación",          "module": "Aprobación" },
+      { "code": "post:reject",     "name": "Rechazar publicación",         "module": "Aprobación" },
+      { "code": "post:publish",    "name": "Publicar contenido",           "module": "Publicaciones" },
+      { "code": "campaigns:manage","name": "Gestionar campañas",           "module": "Campañas" },
+      { "code": "metrics:view",    "name": "Ver métricas",                 "module": "Métricas" },
+      { "code": "score:view",      "name": "Ver score digital",            "module": "Score" },
+      { "code": "reports:export",  "name": "Exportar reporte",             "module": "Reportes" }
+    ]
+  },
+  {
+    "nombre": "Actualizar Privilegios de un Rol",
+    "method": "PUT",
+    "path": "/roles/:id",
+    "notas": "Reemplaza el array completo de privilegios. El campo 'code' del rol es inmutable.",
+    "validaciones": {
+      "privileges": "Array requerido · cada código debe existir en /privileges · puede ser array vacío"
+    },
+    "request": {
+      "privileges": [
+        "post:create", "post:schedule", "post:publish",
+        "campaigns:manage", "metrics:view", "score:view", "reports:export"
+      ]
+    },
+    "response": {
+      "id": "role-2",
+      "name": "Community Manager",
+      "code": "community_manager",
+      "privileges": [
+        "post:create", "post:schedule", "post:publish",
+        "campaigns:manage", "metrics:view", "score:view", "reports:export"
+      ]
+    }
+  }
+]

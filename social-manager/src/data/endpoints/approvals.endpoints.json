@@ -1,0 +1,45 @@
+[
+  {
+    "nombre": "Bandeja de Aprobaciones del Cliente",
+    "method": "GET",
+    "path": "/approvals",
+    "notas": "Filtrado automático: solo posts con status='review' de marcas del Cliente autenticado. statusHistory incluido siempre — ApprovalCard lo muestra colapsable.",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440403",
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "brandProfileId": "bp-3",
+        "campaignId": "550e8400-e29b-41d4-a716-446655440301",
+        "networkCode": "x",
+        "content": "Nueva versión disponible. Modo oscuro y velocidad 3x más rápido. Ya la descargaste? #NovaTech #AppUpdate",
+        "mediaUrl": null,
+        "status": "review",
+        "createdBy": "550e8400-e29b-41d4-a716-446655440005",
+        "createdAt": "2025-04-14T10:00:00Z",
+        "rejectionReason": null,
+        "statusHistory": [
+          { "status": "draft",  "actorId": "550e8400-e29b-41d4-a716-446655440005", "actorName": "Mateo Sánchez",  "date": "2025-04-14T10:00:00Z", "notes": null },
+          { "status": "review", "actorId": "550e8400-e29b-41d4-a716-446655440002", "actorName": "Sofía Ramírez",  "date": "2025-04-14T15:00:00Z", "notes": null }
+        ]
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440408",
+        "brandId": "550e8400-e29b-41d4-a716-446655440102",
+        "brandProfileId": "bp-5",
+        "campaignId": "550e8400-e29b-41d4-a716-446655440302",
+        "networkCode": "tiktok",
+        "content": "Chef Ramón te muestra su receta secreta de verano. No te la puedes perder. #CocinaGourmet #RecetaSecreta",
+        "mediaUrl": null,
+        "status": "review",
+        "createdBy": "550e8400-e29b-41d4-a716-446655440004",
+        "createdAt": "2025-05-15T11:00:00Z",
+        "rejectionReason": null,
+        "statusHistory": [
+          { "status": "draft",  "actorId": "550e8400-e29b-41d4-a716-446655440004", "actorName": "Valentina Cruz", "date": "2025-05-15T11:00:00Z", "notes": null },
+          { "status": "review", "actorId": "550e8400-e29b-41d4-a716-446655440003", "actorName": "Diego Flores",    "date": "2025-05-15T16:00:00Z", "notes": null }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "nombre": "Publicaciones del Calendario",
+    "method": "GET",
+    "path": "/brands/:brandId/calendar",
+    "notas": "Solo status 'scheduled' y 'published'. Solo los 5 campos que el grid de calendario usa. Sin statusHistory.",
+    "queryParams": "?month=2026-07 (YYYY-MM, opcional — default mes actual)",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440401",
+        "networkCode": "instagram",
+        "content": "Llegó la App v2.0 con todo lo que necesitabas. Interfaz rediseñada, velocidad 3x y modo oscuro.",
+        "status": "published",
+        "scheduledAt": null,
+        "publishedAt": "2025-04-10T09:00:00Z"
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440402",
+        "networkCode": "instagram",
+        "content": "Conoce nuestra nueva línea de productos para esta temporada. Calidad premium al alcance de todos.",
+        "status": "scheduled",
+        "scheduledAt": "2026-07-01T09:00:00Z",
+        "publishedAt": null
+      }
+    ]
+  }
+]

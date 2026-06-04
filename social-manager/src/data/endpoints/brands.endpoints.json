@@ -1,0 +1,171 @@
+[
+  {
+    "nombre": "Listar Marcas",
+    "method": "GET",
+    "path": "/brands",
+    "notas": "Compartido: /brands, /dashboard, /my-campaigns. El back filtra por rol: Cliente ve solo sus marcas. latestScore embebido evita N+1.",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440101",
+        "name": "Nova Tech",
+        "type": "brand",
+        "ownerId": "550e8400-e29b-41d4-a716-446655440006",
+        "logo": null,
+        "categories": ["cat-4"],
+        "networks": [
+          { "id": "bp-1", "brandId": "550e8400-e29b-41d4-a716-446655440101", "networkCode": "instagram", "handle": "@novatech_mx", "followers": 12400 },
+          { "id": "bp-2", "brandId": "550e8400-e29b-41d4-a716-446655440101", "networkCode": "linkedin",  "handle": "nova-tech-mx",  "followers": 3200  }
+        ],
+        "latestScore": { "period": "2025-04", "total": 77.6 },
+        "createdAt": "2025-02-16T00:00:00Z",
+        "deletedAt": null
+      }
+    ]
+  },
+  {
+    "nombre": "Crear Marca",
+    "method": "POST",
+    "path": "/brands",
+    "notas": "El back crea brand_profiles por cada red del array. handle puede ser string vacío y actualizarse después con PUT /brands/:id/profiles/:profileId.",
+    "validaciones": {
+      "name": "Requerido · min 2 chars · max 60 chars",
+      "type": "Requerido · 'brand' o 'profile'",
+      "categories": "Opcional · array de IDs existentes en /catalogs/categories",
+      "networks": "Requerido · al menos 1 red · networkCode debe existir en /catalogs/social-networks",
+      "networks.handle": "Opcional · puede ser string vacío",
+      "networks.followers": "Opcional · número entero mayor o igual a 0"
+    },
+    "request": {
+      "name": "FitLife Studio",
+      "type": "profile",
+      "categories": ["cat-6"],
+      "networks": [
+        { "networkCode": "instagram", "handle": "@fitlife_studio", "followers": 19200 },
+        { "networkCode": "tiktok",    "handle": "@fitlife.mx",     "followers": 31500 }
+      ]
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440103",
+      "name": "FitLife Studio",
+      "type": "profile",
+      "ownerId": "550e8400-e29b-41d4-a716-446655440008",
+      "logo": null,
+      "categories": ["cat-6"],
+      "networks": [
+        { "id": "bp-7", "brandId": "550e8400-e29b-41d4-a716-446655440103", "networkCode": "instagram", "handle": "@fitlife_studio", "followers": 19200 },
+        { "id": "bp-8", "brandId": "550e8400-e29b-41d4-a716-446655440103", "networkCode": "tiktok",    "handle": "@fitlife.mx",     "followers": 31500 }
+      ],
+      "latestScore": null,
+      "createdAt": "2026-06-02T10:00:00Z",
+      "deletedAt": null
+    }
+  },
+  {
+    "nombre": "Obtener Marca",
+    "method": "GET",
+    "path": "/brands/:id",
+    "notas": "Compartido: sub-páginas de /brands/[id] (calendar, metrics, score, reports).",
+    "request": null,
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440101",
+      "name": "Nova Tech",
+      "type": "brand",
+      "ownerId": "550e8400-e29b-41d4-a716-446655440006",
+      "logo": null,
+      "categories": ["cat-4"],
+      "networks": [
+        { "id": "bp-1", "brandId": "550e8400-e29b-41d4-a716-446655440101", "networkCode": "instagram", "handle": "@novatech_mx", "followers": 12400 },
+        { "id": "bp-2", "brandId": "550e8400-e29b-41d4-a716-446655440101", "networkCode": "linkedin",  "handle": "nova-tech-mx",  "followers": 3200  },
+        { "id": "bp-3", "brandId": "550e8400-e29b-41d4-a716-446655440101", "networkCode": "x",         "handle": "@novatech_mx", "followers": 980   }
+      ],
+      "createdAt": "2025-02-16T00:00:00Z",
+      "deletedAt": null
+    }
+  },
+  {
+    "nombre": "Editar Marca",
+    "method": "PUT",
+    "path": "/brands/:id",
+    "validaciones": {
+      "name": "Opcional · si se envía: min 2 · max 60",
+      "logo": "Opcional · URL válida o null",
+      "categories": "Opcional · array de IDs existentes en /catalogs/categories"
+    },
+    "request": {
+      "name": "Nova Tech MX",
+      "categories": ["cat-4", "cat-7"]
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440101",
+      "name": "Nova Tech MX",
+      "type": "brand",
+      "ownerId": "550e8400-e29b-41d4-a716-446655440006",
+      "logo": null,
+      "categories": ["cat-4", "cat-7"],
+      "networks": [
+        { "id": "bp-1", "brandId": "550e8400-e29b-41d4-a716-446655440101", "networkCode": "instagram", "handle": "@novatech_mx", "followers": 12400 }
+      ],
+      "createdAt": "2025-02-16T00:00:00Z",
+      "deletedAt": null
+    }
+  },
+  {
+    "nombre": "Eliminar Marca",
+    "method": "DELETE",
+    "path": "/brands/:id",
+    "notas": "Soft delete. Los brand_profiles y posts asociados NO se borran.",
+    "request": null,
+    "response": { "message": "Marca eliminada correctamente" }
+  },
+  {
+    "nombre": "Agregar Red Social a la Marca",
+    "method": "POST",
+    "path": "/brands/:brandId/profiles",
+    "validaciones": {
+      "networkCode": "Requerido · debe existir en /catalogs/social-networks · no puede repetirse para la misma marca",
+      "handle": "Opcional · string, puede ser vacío",
+      "followers": "Opcional · entero mayor o igual a 0"
+    },
+    "request": {
+      "networkCode": "facebook",
+      "handle": "@novatech_oficial",
+      "followers": 5200
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440201",
+      "brandId": "550e8400-e29b-41d4-a716-446655440101",
+      "networkCode": "facebook",
+      "handle": "@novatech_oficial",
+      "followers": 5200
+    }
+  },
+  {
+    "nombre": "Editar Perfil de Red Social",
+    "method": "PUT",
+    "path": "/brands/:brandId/profiles/:profileId",
+    "notas": "networkCode es inmutable una vez creado.",
+    "validaciones": {
+      "handle": "Opcional · string si se envía",
+      "followers": "Opcional · entero mayor o igual a 0 si se envía"
+    },
+    "request": {
+      "handle": "@novatech_mx_oficial",
+      "followers": 13800
+    },
+    "response": {
+      "id": "bp-1",
+      "brandId": "550e8400-e29b-41d4-a716-446655440101",
+      "networkCode": "instagram",
+      "handle": "@novatech_mx_oficial",
+      "followers": 13800
+    }
+  },
+  {
+    "nombre": "Quitar Red Social de la Marca",
+    "method": "DELETE",
+    "path": "/brands/:brandId/profiles/:profileId",
+    "request": null,
+    "response": { "message": "Red social eliminada de la marca" }
+  }
+]

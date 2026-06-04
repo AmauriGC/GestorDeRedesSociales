@@ -1,0 +1,76 @@
+[
+  {
+    "nombre": "Login",
+    "method": "POST",
+    "path": "/auth/login",
+    "validaciones": {
+      "email": "Requerido · max 254 chars · formato nombre@dominio.ext",
+      "password": "Requerido · min 8 chars · al menos 1 mayúscula · al menos 1 número"
+    },
+    "request": {
+      "email": "sofia@socialscore.mx",
+      "password": "Sofia2025"
+    },
+    "response": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LTIiLCJyb2xlIjoiY29tbXVuaXR5X21hbmFnZXIifQ.abc123",
+      "user": {
+        "id": "550e8400-e29b-41d4-a716-446655440002",
+        "name": "Sofía Ramírez",
+        "email": "sofia@socialscore.mx",
+        "role": "community_manager"
+      }
+    }
+  },
+  {
+    "nombre": "Registro (solo Clientes)",
+    "method": "POST",
+    "path": "/auth/register",
+    "notas": "El rol se asigna automáticamente a 'client'. El Admin registra CM y Diseñadores en POST /users.",
+    "validaciones": {
+      "name": "Requerido · min 3 chars · max 80 chars · sin números ni caracteres especiales (!@#$%^&*...)",
+      "email": "Requerido · max 254 chars · formato nombre@dominio.ext",
+      "password": "Requerido · min 8 chars · al menos 1 mayúscula · al menos 1 número",
+      "confirmPassword": "Debe coincidir con password"
+    },
+    "request": {
+      "name": "Empresa Nova Tech",
+      "email": "hola@novatech.mx",
+      "password": "Nova2025",
+      "confirmPassword": "Nova2025"
+    },
+    "response": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LTYiLCJyb2xlIjoiY2xpZW50In0.xyz789",
+      "user": {
+        "id": "550e8400-e29b-41d4-a716-446655440006",
+        "name": "Empresa Nova Tech",
+        "email": "hola@novatech.mx",
+        "role": "client"
+      }
+    }
+  },
+  {
+    "nombre": "Perfil del usuario autenticado",
+    "method": "GET",
+    "path": "/auth/me",
+    "notas": "Se llama en el layout global. categories y specialties vienen resueltos como {id, name}, no IDs sueltos.",
+    "request": null,
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440002",
+      "name": "Sofía Ramírez",
+      "email": "sofia@socialscore.mx",
+      "role": "community_manager",
+      "avatar": null,
+      "categories": [
+        { "id": "cat-4", "name": "Tecnología" },
+        { "id": "cat-8", "name": "Entretenimiento" }
+      ],
+      "specialties": [
+        { "id": "sp-4", "name": "Redacción de copy" },
+        { "id": "sp-7", "name": "Gestión de comunidad" },
+        { "id": "sp-8", "name": "Estrategia de contenido" }
+      ],
+      "createdAt": "2025-01-15T00:00:00Z",
+      "deletedAt": null
+    }
+  }
+]

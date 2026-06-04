@@ -1,0 +1,56 @@
+[
+  {
+    "nombre": "Resumen del Dashboard",
+    "method": "GET",
+    "path": "/dashboard/summary",
+    "notas": "Un solo GET carga los 4 StatsCard, el desglose de estados y la lista de marcas. avgScore es null si no hay scores calculados aún.",
+    "request": null,
+    "response": {
+      "brandsCount": 3,
+      "activeCampaignsCount": 3,
+      "pendingApprovalsCount": 2,
+      "avgScore": 82.1,
+      "postsByStatus": {
+        "draft": 1,
+        "review": 2,
+        "approved": 1,
+        "scheduled": 1,
+        "published": 2,
+        "rejected": 1
+      },
+      "brands": [
+        { "id": "550e8400-e29b-41d4-a716-446655440101", "name": "Nova Tech",      "networksCount": 3 },
+        { "id": "550e8400-e29b-41d4-a716-446655440102", "name": "Cocina Gourmet",  "networksCount": 3 },
+        { "id": "550e8400-e29b-41d4-a716-446655440103", "name": "FitLife Studio",  "networksCount": 2 }
+      ]
+    }
+  },
+  {
+    "nombre": "Publicaciones Recientes (RecentActivity)",
+    "method": "GET",
+    "path": "/posts/recent",
+    "notas": "Solo los 7 campos que el componente RecentActivity renderiza. Sin statusHistory, mediaUrl ni rejectionReason.",
+    "queryParams": "?limit=10",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440408",
+        "brandId": "550e8400-e29b-41d4-a716-446655440102",
+        "networkCode": "tiktok",
+        "content": "Chef Ramón te muestra su receta secreta de verano. No te la puedes perder. #CocinaGourmet",
+        "status": "review",
+        "createdBy": "550e8400-e29b-41d4-a716-446655440004",
+        "createdAt": "2025-05-15T11:00:00Z"
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440407",
+        "brandId": "550e8400-e29b-41d4-a716-446655440103",
+        "networkCode": "tiktok",
+        "content": "El reto que todos esperaban. 30 días, 30 ejercicios, un resultado increíble. Síguenos.",
+        "status": "draft",
+        "createdBy": "550e8400-e29b-41d4-a716-446655440005",
+        "createdAt": "2025-05-29T10:00:00Z"
+      }
+    ]
+  }
+]

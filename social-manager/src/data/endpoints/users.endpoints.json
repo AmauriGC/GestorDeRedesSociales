@@ -1,0 +1,204 @@
+[
+  {
+    "nombre": "Listar Usuarios",
+    "method": "GET",
+    "path": "/users",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440001",
+        "name": "Administrador Sistema",
+        "email": "admin@socialscore.mx",
+        "role": "admin",
+        "avatar": null,
+        "categories": [],
+        "specialties": [],
+        "createdAt": "2025-01-10T00:00:00Z",
+        "deletedAt": null
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440002",
+        "name": "Sofía Ramírez",
+        "email": "sofia@socialscore.mx",
+        "role": "community_manager",
+        "avatar": null,
+        "categories": [
+          { "id": "cat-4", "name": "Tecnología" },
+          { "id": "cat-8", "name": "Entretenimiento" }
+        ],
+        "specialties": [
+          { "id": "sp-4", "name": "Redacción de copy" },
+          { "id": "sp-7", "name": "Gestión de comunidad" }
+        ],
+        "createdAt": "2025-01-15T00:00:00Z",
+        "deletedAt": null
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440004",
+        "name": "Valentina Cruz",
+        "email": "val@socialscore.mx",
+        "role": "designer",
+        "avatar": null,
+        "categories": [
+          { "id": "cat-3", "name": "Moda y belleza" }
+        ],
+        "specialties": [
+          { "id": "sp-1", "name": "Creación de videos" },
+          { "id": "sp-2", "name": "Diseño de imágenes" }
+        ],
+        "createdAt": "2025-02-01T00:00:00Z",
+        "deletedAt": null
+      }
+    ]
+  },
+  {
+    "nombre": "Crear Usuario (Admin crea CM o Diseñador)",
+    "method": "POST",
+    "path": "/users",
+    "notas": "Solo Admin puede usar este endpoint. Los Clientes se auto-registran en POST /auth/register.",
+    "validaciones": {
+      "name": "Requerido · min 3 chars · max 80 chars · sin números ni caracteres especiales (!@#$%^&*...)",
+      "email": "Requerido · max 254 chars · formato nombre@dominio.ext · único en el sistema",
+      "password": "Requerido · min 8 chars · al menos 1 mayúscula · al menos 1 número",
+      "roleId": "Requerido · debe ser role-2 (CM) o role-3 (Diseñador) · no se puede asignar Admin ni Cliente aquí"
+    },
+    "request": {
+      "name": "Laura Gutiérrez",
+      "email": "laura@socialscore.mx",
+      "password": "Laura2024",
+      "roleId": "role-3"
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440009",
+      "name": "Laura Gutiérrez",
+      "email": "laura@socialscore.mx",
+      "role": "designer",
+      "avatar": null,
+      "categories": [],
+      "specialties": [],
+      "createdAt": "2026-06-02T10:00:00Z",
+      "deletedAt": null
+    }
+  },
+  {
+    "nombre": "Editar Usuario",
+    "method": "PUT",
+    "path": "/users/:id",
+    "notas": "categories y specialties se envían como array de IDs. El response los devuelve resueltos como {id, name}.",
+    "validaciones": {
+      "name": "Opcional · si se envía: min 3 · max 80 · sin números ni caracteres especiales",
+      "email": "Opcional · si se envía: formato válido · único en el sistema",
+      "roleId": "Opcional · si se envía: debe existir en /roles",
+      "categories": "Opcional · array de IDs existentes en /catalogs/categories",
+      "specialties": "Opcional · array de IDs existentes en /catalogs/specialties"
+    },
+    "request": {
+      "name": "Laura Gutiérrez",
+      "categories": ["cat-3", "cat-8"],
+      "specialties": ["sp-1", "sp-2", "sp-3"]
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440009",
+      "name": "Laura Gutiérrez",
+      "email": "laura@socialscore.mx",
+      "role": "designer",
+      "avatar": null,
+      "categories": [
+        { "id": "cat-3", "name": "Moda y belleza" },
+        { "id": "cat-8", "name": "Entretenimiento" }
+      ],
+      "specialties": [
+        { "id": "sp-1", "name": "Creación de videos" },
+        { "id": "sp-2", "name": "Diseño de imágenes" },
+        { "id": "sp-3", "name": "Diseño de posters" }
+      ],
+      "createdAt": "2026-06-02T10:00:00Z",
+      "deletedAt": null
+    }
+  },
+  {
+    "nombre": "Desactivar Usuario",
+    "method": "DELETE",
+    "path": "/users/:id",
+    "notas": "Soft delete — marca deletedAt. El registro no se borra físicamente.",
+    "request": null,
+    "response": { "message": "Usuario desactivado correctamente" }
+  },
+  {
+    "nombre": "Listar Community Managers disponibles",
+    "method": "GET",
+    "path": "/users/community-managers",
+    "notas": "Solo CMs activos (deletedAt IS NULL). El Cliente ve esto para elegir su CM. El matching por categoría es orientativo, no restrictivo.",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440002",
+        "name": "Sofía Ramírez",
+        "email": "sofia@socialscore.mx",
+        "avatar": null,
+        "categories": [
+          { "id": "cat-4", "name": "Tecnología" },
+          { "id": "cat-8", "name": "Entretenimiento" }
+        ],
+        "specialties": [
+          { "id": "sp-4", "name": "Redacción de copy" },
+          { "id": "sp-7", "name": "Gestión de comunidad" },
+          { "id": "sp-8", "name": "Estrategia de contenido" }
+        ]
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440003",
+        "name": "Diego Flores",
+        "email": "diego@socialscore.mx",
+        "avatar": null,
+        "categories": [
+          { "id": "cat-5", "name": "Gastronomía" },
+          { "id": "cat-3", "name": "Moda y belleza" }
+        ],
+        "specialties": [
+          { "id": "sp-4", "name": "Redacción de copy" },
+          { "id": "sp-8", "name": "Estrategia de contenido" }
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "Listar Diseñadores disponibles",
+    "method": "GET",
+    "path": "/users/designers",
+    "notas": "Solo diseñadores activos. El CM ve esto para agregar colaboradores a su campaña.",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440004",
+        "name": "Valentina Cruz",
+        "email": "val@socialscore.mx",
+        "avatar": null,
+        "categories": [
+          { "id": "cat-3", "name": "Moda y belleza" },
+          { "id": "cat-8", "name": "Entretenimiento" }
+        ],
+        "specialties": [
+          { "id": "sp-1", "name": "Creación de videos" },
+          { "id": "sp-2", "name": "Diseño de imágenes" },
+          { "id": "sp-3", "name": "Diseño de posters" }
+        ]
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440005",
+        "name": "Mateo Sánchez",
+        "email": "mateo@socialscore.mx",
+        "avatar": null,
+        "categories": [
+          { "id": "cat-4", "name": "Tecnología" },
+          { "id": "cat-9", "name": "Finanzas" }
+        ],
+        "specialties": [
+          { "id": "sp-2", "name": "Diseño de imágenes" },
+          { "id": "sp-3", "name": "Diseño de posters" },
+          { "id": "sp-5", "name": "Animación" }
+        ]
+      }
+    ]
+  }
+]

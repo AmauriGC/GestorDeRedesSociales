@@ -1,0 +1,207 @@
+[
+  {
+    "nombre": "Listar Campañas de una Marca",
+    "method": "GET",
+    "path": "/brands/:brandId/campaigns",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440301",
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "name": "Lanzamiento App v2.0",
+        "objective": "Generar awareness del nuevo lanzamiento de producto entre audiencias tech",
+        "categories": ["cat-4"],
+        "startDate": "2025-04-01",
+        "endDate": "2025-05-31",
+        "status": "active",
+        "postsCount": 18,
+        "team": [
+          { "userId": "550e8400-e29b-41d4-a716-446655440002", "role": "community_manager", "name": "Sofía Ramírez",  "avatar": null },
+          { "userId": "550e8400-e29b-41d4-a716-446655440004", "role": "designer",          "name": "Valentina Cruz", "avatar": null }
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "Mis Campañas (usuario autenticado como miembro del equipo)",
+    "method": "GET",
+    "path": "/my-campaigns",
+    "notas": "Filtrado automático por el usuario del JWT. Incluye brandName para evitar N+1.",
+    "queryParams": "?status=active|paused|finished (opcional)",
+    "request": null,
+    "response": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440301",
+        "brandId": "550e8400-e29b-41d4-a716-446655440101",
+        "brandName": "Nova Tech",
+        "name": "Lanzamiento App v2.0",
+        "objective": "Generar awareness del nuevo lanzamiento de producto entre audiencias tech",
+        "categories": ["cat-4"],
+        "startDate": "2025-04-01",
+        "endDate": "2025-05-31",
+        "status": "active",
+        "postsCount": 18,
+        "team": [
+          { "userId": "550e8400-e29b-41d4-a716-446655440002", "role": "community_manager", "name": "Sofía Ramírez",  "avatar": null },
+          { "userId": "550e8400-e29b-41d4-a716-446655440004", "role": "designer",          "name": "Valentina Cruz", "avatar": null }
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "Crear Campaña",
+    "method": "POST",
+    "path": "/brands/:brandId/campaigns",
+    "notas": "El team empieza vacío. El Cliente asigna el CM después con POST /campaigns/:id/team.",
+    "validaciones": {
+      "name": "Requerido · min 5 chars · max 100 chars",
+      "objective": "Requerido · min 20 chars",
+      "categories": "Opcional · array de IDs existentes en /catalogs/categories",
+      "startDate": "Requerido · formato YYYY-MM-DD",
+      "endDate": "Requerido · formato YYYY-MM-DD · debe ser posterior a startDate"
+    },
+    "request": {
+      "name": "Verano Digital 2026",
+      "objective": "Incrementar el awareness de la marca durante la temporada de verano con contenido dinámico en redes",
+      "categories": ["cat-4"],
+      "startDate": "2026-07-01",
+      "endDate": "2026-08-31"
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440304",
+      "brandId": "550e8400-e29b-41d4-a716-446655440101",
+      "name": "Verano Digital 2026",
+      "objective": "Incrementar el awareness de la marca durante la temporada de verano con contenido dinámico en redes",
+      "categories": ["cat-4"],
+      "startDate": "2026-07-01",
+      "endDate": "2026-08-31",
+      "status": "active",
+      "postsCount": 0,
+      "team": []
+    }
+  },
+  {
+    "nombre": "Obtener Campaña",
+    "method": "GET",
+    "path": "/campaigns/:id",
+    "notas": "Compartido: /brands/[id]/campaigns/[id]/posts y /brands/[id]/campaigns/[id]/team.",
+    "request": null,
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440301",
+      "brandId": "550e8400-e29b-41d4-a716-446655440101",
+      "name": "Lanzamiento App v2.0",
+      "objective": "Generar awareness del nuevo lanzamiento de producto entre audiencias tech",
+      "categories": ["cat-4"],
+      "startDate": "2025-04-01",
+      "endDate": "2025-05-31",
+      "status": "active",
+      "postsCount": 18,
+      "team": [
+        { "userId": "550e8400-e29b-41d4-a716-446655440002", "role": "community_manager", "name": "Sofía Ramírez",  "avatar": null },
+        { "userId": "550e8400-e29b-41d4-a716-446655440004", "role": "designer",          "name": "Valentina Cruz", "avatar": null }
+      ]
+    }
+  },
+  {
+    "nombre": "Editar Campaña",
+    "method": "PUT",
+    "path": "/campaigns/:id",
+    "validaciones": {
+      "name": "Opcional · si se envía: min 5 · max 100",
+      "objective": "Opcional · si se envía: min 20",
+      "startDate": "Opcional · formato YYYY-MM-DD · debe ser anterior a endDate si se envía",
+      "endDate": "Opcional · formato YYYY-MM-DD · debe ser posterior a startDate si se envía",
+      "status": "Opcional · 'active', 'paused' o 'finished'"
+    },
+    "request": {
+      "status": "paused"
+    },
+    "response": {
+      "id": "550e8400-e29b-41d4-a716-446655440301",
+      "brandId": "550e8400-e29b-41d4-a716-446655440101",
+      "name": "Lanzamiento App v2.0",
+      "objective": "Generar awareness del nuevo lanzamiento de producto entre audiencias tech",
+      "categories": ["cat-4"],
+      "startDate": "2025-04-01",
+      "endDate": "2025-05-31",
+      "status": "paused",
+      "postsCount": 18,
+      "team": [
+        { "userId": "550e8400-e29b-41d4-a716-446655440002", "role": "community_manager", "name": "Sofía Ramírez", "avatar": null }
+      ]
+    }
+  },
+  {
+    "nombre": "Eliminar Campaña",
+    "method": "DELETE",
+    "path": "/campaigns/:id",
+    "notas": "Soft delete.",
+    "request": null,
+    "response": { "message": "Campaña eliminada correctamente" }
+  },
+  {
+    "nombre": "Ver Equipo de Campaña",
+    "method": "GET",
+    "path": "/campaigns/:campaignId/team",
+    "notas": "Devuelve CampaignTeamMemberDetail — incluye email, categories y specialties resueltos. JOIN entre campaign_team y users.",
+    "request": null,
+    "response": [
+      {
+        "userId": "550e8400-e29b-41d4-a716-446655440002",
+        "role": "community_manager",
+        "name": "Sofía Ramírez",
+        "email": "sofia@socialscore.mx",
+        "avatar": null,
+        "categories": [
+          { "id": "cat-4", "name": "Tecnología" },
+          { "id": "cat-8", "name": "Entretenimiento" }
+        ],
+        "specialties": [
+          { "id": "sp-4", "name": "Redacción de copy" },
+          { "id": "sp-7", "name": "Gestión de comunidad" }
+        ]
+      },
+      {
+        "userId": "550e8400-e29b-41d4-a716-446655440004",
+        "role": "designer",
+        "name": "Valentina Cruz",
+        "email": "val@socialscore.mx",
+        "avatar": null,
+        "categories": [
+          { "id": "cat-3", "name": "Moda y belleza" }
+        ],
+        "specialties": [
+          { "id": "sp-1", "name": "Creación de videos" },
+          { "id": "sp-2", "name": "Diseño de imágenes" }
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "Agregar Miembro al Equipo",
+    "method": "POST",
+    "path": "/campaigns/:campaignId/team",
+    "notas": "Si role='community_manager': el back valida que no exista ya un CM para esta campaña → 409 si ya hay uno. Máximo 1 CM por campaña.",
+    "validaciones": {
+      "userId": "Requerido · debe existir en /users · debe estar activo (deletedAt IS NULL)",
+      "role": "Requerido · 'community_manager' o 'designer'"
+    },
+    "request": {
+      "userId": "550e8400-e29b-41d4-a716-446655440005",
+      "role": "designer"
+    },
+    "response": {
+      "userId": "550e8400-e29b-41d4-a716-446655440005",
+      "role": "designer",
+      "name": "Mateo Sánchez",
+      "avatar": null
+    }
+  },
+  {
+    "nombre": "Quitar Miembro del Equipo",
+    "method": "DELETE",
+    "path": "/campaigns/:campaignId/team/:userId",
+    "request": null,
+    "response": { "message": "Miembro eliminado del equipo" }
+  }
+]

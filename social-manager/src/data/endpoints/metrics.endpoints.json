@@ -1,0 +1,62 @@
+[
+  {
+    "nombre": "Métricas de la Marca",
+    "method": "GET",
+    "path": "/brands/:brandId/metrics",
+    "notas": "Endpoint agregador: totales acumulados, breakdown por red social e historial de scores. Un solo GET para toda la vista.",
+    "request": null,
+    "response": {
+      "aggregated": {
+        "totalLikes": 4431,
+        "totalComments": 266,
+        "totalShares": 554,
+        "totalReach": 64400,
+        "totalImpressions": 90000,
+        "postsWithMetrics": 4
+      },
+      "networks": [
+        {
+          "networkCode": "instagram",
+          "handle": "@novatech_mx",
+          "followers": 12400,
+          "publishedPostCount": 2,
+          "engagementRate": 3.2
+        },
+        {
+          "networkCode": "linkedin",
+          "handle": "nova-tech-mx",
+          "followers": 3200,
+          "publishedPostCount": 1,
+          "engagementRate": 1.8
+        },
+        {
+          "networkCode": "x",
+          "handle": "@novatech_mx",
+          "followers": 980,
+          "publishedPostCount": 0,
+          "engagementRate": null
+        }
+      ],
+      "scores": [
+        {
+          "brandId": "550e8400-e29b-41d4-a716-446655440101",
+          "period": "2025-04",
+          "consistency": 78,
+          "engagement": 72,
+          "frequency": 85,
+          "total": 77.6,
+          "calculatedAt": "2025-05-01T00:00:00Z"
+        },
+        {
+          "brandId": "550e8400-e29b-41d4-a716-446655440101",
+          "period": "2025-03",
+          "consistency": 65,
+          "engagement": 68,
+          "frequency": 72,
+          "total": 68.6,
+          "calculatedAt": "2025-04-01T00:00:00Z"
+        }
+      ]
+    }
+  }
+]
